@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1e3a">
+<meta name="description" content="Callout Chaos — a 90-second Cloud9 booth mini game. Hear the call, tap the zone on the map. Double Calls, Lights Out, local leaderboard, fully offline.">
+<title>Callout Chaos — Cloud9 Booth Mini Game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>☁️ CALLOUT CHAOS</h1>
+    <p class="sub">Hear the call. Hit the zone. 90 seconds.</p>
+  </header>
+
+  <!-- START / ATTRACT SCREEN -->
+  <section id="screen-start" class="screen">
+    <button id="btn-start" class="big-btn">▶ START</button>
+    <p id="demo-call">Call: <strong id="demo-name">—</strong> → tap it on the map</p>
+    <div id="demo" class="map" aria-hidden="true"></div>
+    <div class="row"><button class="small-btn btn-sound"></button></div>
+    <div class="board-wrap">
+      <h2>🏆 Booth Leaderboard (today)</h2>
+      <ol id="board-start" class="board"></ol>
+      <p class="board-note">Saved on this machine only. No Wi-Fi needed.</p>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen hidden">
+    <div id="hud">
+      <div>⏱ <span id="hud-time">90</span>s</div>
+      <div>Score <strong id="hud-score">0</strong></div>
+      <div>🔥 <span id="hud-streak">0</span></div>
+    </div>
+    <div id="callout-box">
+      <div id="callout-label">ENEMY SPOTTED AT</div>
+      <div id="callout-name" aria-live="assertive">—</div>
+      <div id="window-bar-wrap"><div id="window-bar"></div></div>
+    </div>
+    <div id="map" class="map" role="group" aria-label="Skyport map"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <div id="game-actions">
+      <button class="small-btn btn-sound"></button>
+      <button id="btn-quit" class="small-btn">✕ End round</button>
+    </div>
+  </section>
+
+  <!-- END SCREEN -->
+  <section id="screen-end" class="screen hidden">
+    <h2 id="end-title">Time!</h2>
+    <div id="end-score">0</div>
+    <div id="end-nudge"></div>
+    <div id="end-stats"></div>
+    <div id="save-row">
+      <label for="name-input">Your name for the board:</label>
+      <input id="name-input" maxlength="12" placeholder="AAA" autocomplete="off" enterkeyhint="done">
+      <button id="btn-save" class="big-btn small">Save score</button>
+    </div>
+    <div class="row">
+      <button id="btn-again" class="big-btn">↻ Play again</button>
+      <button id="btn-next" class="big-btn alt">👤 Next player</button>
+    </div>
+    <div class="board-wrap">
+      <h2>🏆 Booth Leaderboard (today)</h2>
+      <ol id="board-end" class="board"></ol>
+    </div>
+    <p class="board-note">This screen resets by itself in <span id="idle-count">60</span>s for the next player.</p>
+  </section>
+<noscript><p style="text-align:center">Callout Chaos needs JavaScript to play.</p></noscript>
+</main>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
